@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asmaa Ghoumari Berlemont · Innovation & Transformation</title>
+<meta name="description" content="Asmaa Ghoumari Berlemont, ingénieure et docteure en IA : conseil, stratégie d’innovation, pilotage de projets et transition écologique.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Concept : un CV vivant. Colonne de lecture unique, une seule teinte (bleu), les chiffres du projet en évidence. */
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --ink:#171a1f; --ink2:#566070; --line:#e0e4eb; --accent:#1f6fd0; --accent-ink:#ffffff; --soft:#e8f1fc;
+  --font-display:'Space Grotesk','Inter',system-ui,sans-serif; --font-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f1215; --surface:#171b20; --ink:#eef0f3; --ink2:#9aa3b0; --line:#2a2f37; --accent:#5aa2f0; --accent-ink:#0b1220; --soft:#16263a; color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance;letter-spacing:-.01em}
+.page{max-width:860px;margin:0 auto;padding-block:40px 64px;display:flex;flex-direction:column;gap:48px}
+nav{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:.9rem}
+nav a{color:var(--ink2);text-decoration:none}
+nav a:hover{color:var(--accent)}
+.hero h1{font-size:clamp(2.3rem,7vw,3.8rem);line-height:1.04;font-weight:700}
+.hero .role{font-family:var(--font-display);font-size:clamp(1.1rem,2.6vw,1.45rem);color:var(--accent);margin:12px 0 0;font-weight:500}
+.hero p.lead{max-width:60ch;color:var(--ink2);margin:18px 0 0;font-size:1.05rem}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-block;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;font-size:.95rem;border:1px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{color:var(--accent);background:transparent}
+.btn:hover{filter:brightness(1.08)}
+section>h2{font-size:1.35rem;margin-bottom:18px;font-weight:600}
+.eyebrow{font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink2);font-weight:600;margin-bottom:6px}
+.project{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.project h3{font-size:1.35rem;font-weight:600}
+.project p{margin:0;color:var(--ink2);max-width:62ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:var(--soft);border-radius:8px;padding:12px 14px;min-width:0}
+.stat b{display:block;font-family:var(--font-display);font-size:1.6rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:.82rem;color:var(--ink2)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none}
+.tags li{font-size:.8rem;border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--ink2)}
+.job{display:grid;grid-template-columns:130px 1fr;gap:6px 24px;padding-block:18px;border-top:1px solid var(--line)}
+.job:first-of-type{border-top:0;padding-top:0}
+.job .when{color:var(--ink2);font-size:.9rem;font-variant-numeric:tabular-nums}
+.job h3{font-size:1.05rem;font-weight:600}
+.job .org{color:var(--ink2);font-size:.92rem}
+.job ul{margin:10px 0 0;padding-left:18px}
+.job li{margin:4px 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.edu h3{font-size:1.02rem;font-weight:600}
+.edu p{margin:2px 0 0;color:var(--ink2);font-size:.93rem}
+.contact p{margin:0 0 6px}
+footer{color:var(--ink2);font-size:.82rem;border-top:1px solid var(--line);padding-top:16px}
+@media (max-width:640px){.job{grid-template-columns:1fr}.project{padding:18px}}
+
+/* Identité visuelle chaleureuse : crème, encre profonde et terracotta. */
+:root{
+  --bg:#f7f3ed; --surface:#fffdf9; --ink:#26332f; --ink2:#68756f;
+  --line:#e7dfd4; --accent:#b65f43; --accent-ink:#fffaf6; --soft:#f3e7dc;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#171b19; --surface:#222925; --ink:#f3eee6; --ink2:#b5bdb5;
+  --line:#39433d; --accent:#e49a79; --accent-ink:#241914; --soft:#382d27;
+  color-scheme:dark;
+}}
+body{
+  background:
+    radial-gradient(ellipse at 12% 4%,rgba(226,190,158,.20),transparent 34rem),
+    var(--bg);
+}
+.page{max-width:920px;padding-block:30px 72px;gap:54px}
+nav{
+  position:sticky;top:12px;z-index:5;width:fit-content;max-width:100%;
+  padding:9px 13px;border:1px solid var(--line);border-radius:999px;
+  background:color-mix(in srgb,var(--surface) 90%,transparent);
+  backdrop-filter:blur(12px);box-shadow:0 5px 22px rgba(49,39,29,.06);
+}
+nav a{padding:4px 7px;border-radius:999px;transition:background .2s,color .2s}
+nav a:hover{background:var(--soft);color:var(--accent)}
+.hero{
+  position:relative;overflow:hidden;padding:clamp(28px,6vw,54px);
+  border:1px solid var(--line);border-radius:24px;
+  background:linear-gradient(135deg,var(--surface),color-mix(in srgb,var(--soft) 58%,var(--surface)));
+  box-shadow:0 18px 48px rgba(49,39,29,.06);
+}
+.hero:after{
+  content:"";position:absolute;width:230px;height:230px;right:-90px;top:-105px;
+  border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);
+  border-radius:50%;box-shadow:0 0 0 24px color-mix(in srgb,var(--accent) 5%,transparent),0 0 0 48px color-mix(in srgb,var(--accent) 3%,transparent);
+  pointer-events:none;
+}
+.hero h1{letter-spacing:-.045em}
+.hero .role{color:var(--accent)}
+.hero p.lead{color:var(--ink2);line-height:1.8}
+.btn{border-radius:999px;padding:11px 20px;transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{filter:none;transform:translateY(-2px);box-shadow:0 7px 18px rgba(49,39,29,.12)}
+.btn.primary{box-shadow:0 5px 14px color-mix(in srgb,var(--accent) 20%,transparent)}
+section>h2{font-size:1.5rem;letter-spacing:-.025em;margin-bottom:20px}
+.eyebrow{color:var(--accent);letter-spacing:.13em;margin:0 0 10px 3px}
+.project{
+  border-radius:20px;padding:clamp(20px,4vw,32px);gap:20px;
+  box-shadow:0 12px 32px rgba(49,39,29,.045);
+  transition:transform .2s,box-shadow .2s;
+}
+.project:hover{transform:translateY(-3px);box-shadow:0 18px 38px rgba(49,39,29,.08)}
+.project h3{font-size:clamp(1.25rem,3vw,1.55rem)}
+.stat{background:var(--soft);border:1px solid color-mix(in srgb,var(--accent) 10%,var(--line));border-radius:12px;padding:15px}
+.stat b{color:var(--accent);font-size:clamp(1.35rem,3vw,1.7rem)}
+.tags{gap:8px}
+.tags li{background:color-mix(in srgb,var(--surface) 75%,var(--soft));border-color:var(--line);padding:4px 11px}
+.job{position:relative;padding-block:22px;border-color:var(--line)}
+.job h3{font-size:1.1rem}
+.job ul{color:var(--ink2);line-height:1.7}
+.job li{padding-left:2px;margin:6px 0}
+.two{gap:28px}
+.edu>div{
+  padding:20px;border:1px solid var(--line);border-radius:15px;
+  background:var(--surface);box-shadow:0 8px 24px rgba(49,39,29,.035);
+}
+.contact{
+  padding:26px;border:1px solid var(--line);border-radius:18px;
+  background:var(--surface);
+}
+.contact a{text-decoration-thickness:1px;text-underline-offset:3px}
+footer{border-color:var(--line)}
+::selection{background:var(--soft);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
+@media (max-width:640px){
+  .page{gap:40px;padding-top:18px}
+  nav{position:static;border-radius:14px;width:100%;gap:5px 12px}
+  .hero{border-radius:18px}
+  .job{gap:5px 16px}
+}
+
+
+/* Mise en récit : identité, projet phare et chronologie. */
+.hero-kicker{display:flex;align-items:center;gap:9px;color:var(--ink2);font-size:.76rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;margin-bottom:20px}
+.hero-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px var(--soft)}
+.hero h1{font-size:clamp(2.8rem,9vw,5rem);max-width:14ch}
+.hero .role{max-width:34ch;line-height:1.25}
+.project-heading{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.project-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--soft);color:var(--accent);font-family:var(--font-display);font-weight:700;font-size:.86rem}
+.project-label{font-size:.76rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2);font-weight:600}
+#parcours>div{position:relative;padding-left:22px}
+#parcours>div:before{content:"";position:absolute;left:5px;top:7px;bottom:28px;width:1px;background:var(--line)}
+.job{position:relative;grid-template-columns:145px 1fr;padding:25px 0 25px 18px;border-top:0}
+.job:before{content:"";position:absolute;left:-22px;top:31px;width:9px;height:9px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 45%,var(--line))}
+.job .when{font-size:.82rem;font-weight:600;color:var(--accent);padding-top:2px}
+.job h3{font-size:1.13rem}
+.job .org{margin-top:3px}
+.job ul{margin-top:12px}
+@media(max-width:640px){#parcours>div{padding-left:18px}.job{grid-template-columns:1fr;padding-left:16px}.job:before{left:-18px;top:29px}}
+
+
+.publication-list{display:grid;grid-template-columns:1fr;gap:12px}
+.publication{padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 7px 22px rgba(49,39,29,.03)}
+.publication-year{font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:8px}
+.publication h3{font-size:1.04rem;line-height:1.4;max-width:70ch}
+.publication p{color:var(--ink2);font-size:.9rem;margin:7px 0 10px}
+.publication a{font-size:.9rem;font-weight:600;text-decoration:none}
+.publication a:hover{text-decoration:underline;text-underline-offset:3px}
+
+</style>
+</head>
+<body>
+<div class="page">
+
+  <nav aria-label="Navigation">
+    <a href="#expertises">Expertises</a><a href="#projet">Projet ADEME</a><a href="#parcours">Parcours</a><a href="#publications">Publications</a><a href="#competences">Compétences</a><a href="#formation">Formation</a><a href="#contact">Contact</a>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-kicker"><span class="hero-dot"></span> Ingénieure informatique · Docteure en intelligence artificielle</div>
+    <h1>Asmaa Ghoumari Berlemont</h1>
+    <p class="role">Conseil en innovation &amp; transformation · Stratégie, IA et innovation durable</p>
+    <p class="lead">Ingénieure informatique et docteure en intelligence artificielle, j’ai acquis huit ans d’expérience dans le financement de l’innovation, en cabinet de conseil puis dans l’industrie. Je souhaite aujourd’hui mettre cette double culture scientifique et business au service de la stratégie d’innovation et de la transformation : explorer les technologies émergentes, structurer les priorités et accompagner la mise en œuvre de projets à impact.</p>
+    <div class="cta">
+      <a class="btn primary" href="../ademe/dashboard-ademe.html">Découvrir l’analyse ADEME</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/berlemont">LinkedIn</a>
+    </div>
+  </header>
+
+  <section id="expertises" aria-labelledby="t-expertises">
+<h2 id="t-expertises">De la stratégie à l’action</h2>
+<div class="two edu">
+<div><h3>Stratégie d’innovation</h3><p>Veille, priorisation des projets, positionnement stratégique et structuration des démarches de financement.</p></div>
+<div><h3>Conseil &amp; développement commercial</h3><p>Propositions de service, relation client, analyse des besoins techniques et financiers, pilotage de missions.</p></div>
+<div><h3>IA &amp; technologies émergentes</h3><p>Doctorat en IA, expertise technique en data science et analyse de projets innovants. Intérêt pour les usages de l’IA générative dans la transformation.</p></div>
+<div><h3>Innovation durable &amp; collectif</h3><p>Projets industriels de transition, dispositifs européens, coordination transverse et accompagnement d’équipes de consultants.</p></div>
+</div></section>
+<section id="projet" aria-labelledby="t-projet">
+    <div class="eyebrow">Analyse des aides de l’ADEME</div>
+    <div class="project">
+      <div class="project-heading"><span class="project-mark">01</span><span class="project-label">Analyse de données · Machine learning · Datavisualisation</span></div>
+      <h3 id="t-projet">Transition écologique : comprendre les priorités de financement</h3>
+      <p>Analyse des 41 345 aides financières de l'ADEME entre 2021 et 2026, à partir des données ouvertes de data.gouv.fr : thèmes financés, types de bénéficiaires, concentration des montants, et un modèle qui estime le montant d'une aide d'après son intitulé. Un tableau de bord interactif permet de filtrer par année, thème et type de bénéficiaire.</p>
+      <div class="stats">
+        <div class="stat"><b>12,35 Md€</b><span>d'aides analysées</span></div>
+        <div class="stat"><b>1 % → 52 %</b><span>des aides les plus grosses pèsent la moitié du total</span></div>
+        <div class="stat"><b>×2,3</b><span>erreur moyenne du modèle d'estimation, contre ×3,9 sans modèle</span></div>
+      </div>
+      <p><strong>Lecture stratégique :</strong> ce projet illustre ma capacité à transformer des données ouvertes en éléments d’aide à la décision, à explorer les priorités de financement et à expérimenter un usage concret du machine learning.</p><ul class="tags" aria-label="Outils"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>TF-IDF</li><li>Régression Ridge</li><li>K-means</li><li>JavaScript</li></ul>
+      <div><a class="btn primary" href="../ademe/dashboard-ademe.html">Ouvrir le tableau de bord</a></div>
+    </div>
+  </section>
+
+  <section id="parcours" aria-labelledby="t-parcours">
+    <h2 id="t-parcours">Parcours</h2>
+    <div>
+      <div class="job">
+        <div class="when">2024 – aujourd'hui</div>
+        <div>
+          <h3>Manager Europe, financement de l'innovation</h3>
+          <div class="org">Sibanye-Stillwater · Montigny-le-Bretonneux</div>
+          <ul>
+            <li>Stratégie globale de financement de l'innovation : veille, priorisation, positionnement, sécurisation.</li>
+            <li>Pilotage de dossiers européens et nationaux (CINEA, DGE, ADEME, Bpifrance) et management transverse, y compris de consultants externes.</li>
+            <li>Environ 250 M€ de financements obtenus, dont 144 M€ pour le projet GalliCam. Statut de Strategic Project under CRMA pour GalliCam et Keliber.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job">
+        <div class="when">2019 – 2024</div>
+        <div>
+          <h3>Consultante en financement de l'innovation</h3>
+          <div class="org">Deloitte · La Défense</div>
+          <ul>
+            <li>Expertise IT (intelligence artificielle, data science) pour qualifier l'éligibilité des projets aux dispositifs de financement.</li>
+            <li>Calcul des dépenses éligibles et rédaction des dossiers justificatifs techniques et financiers.</li>
+            <li>Pilotage de missions : propositions de service, relation client, encadrement de consultants juniors et seniors.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job">
+        <div class="when">2015 – 2018</div>
+        <div>
+          <h3>Doctorante</h3>
+          <div class="org">Université Paris-Est Créteil · Laboratoire LISSI</div>
+          <ul>
+            <li>Conception d'algorithmes d'optimisation fondés sur l'apprentissage automatique et la modélisation probabiliste.</li>
+            <li>État de l'art, simulations, analyse de données, benchmarks ; articles de journal et de conférence.</li>
+            <li>Enseignement en français et en anglais, de la Licence 1 au Master 2.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="publications" aria-labelledby="t-publications">
+    <div class="eyebrow">Recherche scientifique</div>
+    <h2 id="t-publications">Thèse & publications</h2>
+    <div class="publication-list">
+      <article class="publication">
+        <div class="publication-year">2018 · Thèse de doctorat</div>
+        <h3>Métaheuristiques adaptatives d'optimisation continue basées sur des méthodes d'apprentissage</h3>
+        <p>Travaux de recherche en optimisation continue et méthodes d'apprentissage.</p>
+        <a href="https://theses.hal.science/tel-02085935" target="_blank" rel="noopener noreferrer">Consulter la thèse sur HAL ↗</a>
+      </article>
+      <article class="publication">
+        <div class="publication-year">2018 · Article scientifique</div>
+        <h3>Evolutionary algorithm with ensemble strategies based on maximum a posteriori for continuous optimization</h3>
+        <p><em>Information Sciences</em> · Avec Amir Nakib et Patrick Siarry.</p>
+        <a href="https://doi.org/10.1016/j.ins.2018.05.041" target="_blank" rel="noopener noreferrer">Retrouver la publication ↗</a>
+      </article>
+      <article class="publication">
+        <div class="publication-year">2019 · Prépublication</div>
+        <h3>Graph based adaptive evolutionary algorithm for continuous optimization</h3>
+        <p>Avec Amir Nakib · CoRR, 2019.</p>
+        <a href="https://arxiv.org/abs/1908.08014" target="_blank" rel="noopener noreferrer">Retrouver la publication ↗</a>
+      </article>
+
+      <article class="publication">
+        <div class="publication-year">2018 · Chapitre d'ouvrage</div>
+        <h3>Maximum a Posteriori Based Evolutionary Algorithm</h3>
+        <p>Asmaa Ghoumari, Amir Nakib et Patrick Siarry · <em>Bioinspired Heuristics for Optimization</em>, Springer, Studies in Computational Intelligence, vol. 774, p. 301–314.</p>
+        <a href="https://link.springer.com/book/10.1007/978-3-319-95104-1" target="_blank" rel="noopener noreferrer">Voir le chapitre dans l'ouvrage Springer ↗</a>
+      </article>
+      <article class="publication">
+        <div class="publication-year">2017 · Communication scientifique</div>
+        <h3>Through Optimal Decision Moments in Multistrategies Based Bayesian Evolutionary Algorithm (I)</h3>
+        <p>Asmaa Ghoumari · Communication référencée au 20th IFAC World Congress, Toulouse.</p>
+        <a href="https://www.ifac2017.org/sites/www.ifac2017.org/files/u88/IFAC17_ContentListWeb_3.html" target="_blank" rel="noopener noreferrer">Voir le programme officiel IFAC 2017 ↗</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="competences" aria-labelledby="t-comp">
+    <h2 id="t-comp">Compétences</h2>
+    <div class="two">
+      <div>
+        <h3 style="font-size:1rem;margin-bottom:8px">Data et IA</h3>
+        <ul class="tags"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>Optimisation</li><li>Apprentissage automatique</li><li>Modélisation probabiliste</li><li>Visualisation de données</li></ul>
+      </div>
+      <div>
+        <h3 style="font-size:1rem;margin-bottom:8px">Financement de l'innovation</h3>
+        <ul class="tags"><li>Horizon Europe</li><li>Innovation Fund</li><li>CINEA</li><li>Bpifrance</li><li>ADEME</li><li>CIR / CII</li><li>Due diligence</li><li>Audit</li></ul>
+      </div>
+      <div>
+        <h3 style="font-size:1rem;margin-bottom:8px">Pilotage</h3>
+        <ul class="tags"><li>Gestion de projet</li><li>Stratégie</li><li>Management transverse</li><li>Relation client</li><li>Anglais</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="formation" aria-labelledby="t-form">
+    <h2 id="t-form">Formation</h2>
+    <div class="two edu">
+      <div><h3>Doctorat en intelligence artificielle</h3><p>Université Paris-Est Créteil, 2018</p><p>« Conception de métaheuristiques adaptatives basées sur des méthodes d'apprentissage »</p></div>
+      <div><h3>Diplôme d'ingénieur informatique</h3><p>ESME, 2015</p><p>Major de promotion</p></div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" aria-labelledby="t-contact">
+    <h2 id="t-contact">Contact</h2>
+    <p>Je souhaite rejoindre une équipe pluridisciplinaire de conseil en innovation et transformation, pour contribuer à des missions de stratégie, d’exploration technologique et de pilotage de projets en France et à l’international.</p>
+    <p><a href="mailto:berlemont.pro@gmail.com">berlemont.pro@gmail.com</a> · <a href="https://www.linkedin.com/in/berlemont">linkedin.com/in/berlemont</a></p>
+  </section>
+
+  <footer><a href="../">Portfolio général</a> · Les données du projet proviennent de data.gouv.fr (Licence Ouverte 2.0).</footer>
+</div>
+</body>
+</html>
