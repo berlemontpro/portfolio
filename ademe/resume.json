@@ -1,0 +1,983 @@
+{
+ "totaux": {
+  "nb_lignes": 41345,
+  "nb_decisions": 36311,
+  "nb_beneficiaires": 24045,
+  "montant_total": 12346395675.460001,
+  "montant_median": 26000.0,
+  "montant_moyen": 298618.8336064821,
+  "date_min": "2021-01-22",
+  "date_max": "2026-12-11"
+ },
+ "concentration": {
+  "part_top1pct": 0.5216593632473258,
+  "part_top10pct": 0.8565479355727832,
+  "nb_aides_pour_50pct": 359,
+  "part_aides_sous_100k": 0.7655581085983795,
+  "part_montant_sous_100k": 0.06473696525283447
+ },
+ "modele": {
+  "r2": 0.6019921896805817,
+  "mae_log10": 0.35776198993249625,
+  "mae_log10_naif": 0.5931308947442087,
+  "mots_montant_eleve": [
+   [
+    "installation biomasse",
+    1.4542809953066658
+   ],
+   [
+    "mandat",
+    1.4016389142604122
+   ],
+   [
+    "contrat",
+    1.2107476034060147
+   ],
+   [
+    "chaufferie csr",
+    1.1197011242247692
+   ],
+   [
+    "friches travaux",
+    1.0974380648419242
+   ],
+   [
+    "convention mandat",
+    1.079161725329415
+   ],
+   [
+    "csr site",
+    0.9955236362353965
+   ],
+   [
+    "aapfriches travaux",
+    0.994629239966172
+   ],
+   [
+    "dl",
+    0.987267856802363
+   ],
+   [
+    "isdnd",
+    0.9845299994054315
+   ],
+   [
+    "mw",
+    0.9636198738854969
+   ],
+   [
+    "interconnexion",
+    0.9475622426225877
+   ]
+  ],
+  "mots_montant_faible": [
+   [
+    "theses",
+    -1.1779901783824838
+   ],
+   [
+    "aap theses",
+    -1.1465403791715385
+   ],
+   [
+    "accueil velo",
+    -1.00272620076138
+   ],
+   [
+    "faisabilite",
+    -0.9651724977144699
+   ],
+   [
+    "tremplin",
+    -0.9504249721261475
+   ],
+   [
+    "faisabilite creation",
+    -0.9384050991798467
+   ],
+   [
+    "journee",
+    -0.7811202693441947
+   ],
+   [
+    "velotourisme referencement",
+    -0.7186889982917962
+   ],
+   [
+    "chaleur avant",
+    -0.7166067521933904
+   ],
+   [
+    "referencement",
+    -0.6923223727411988
+   ],
+   [
+    "solaire",
+    -0.6836396447423334
+   ],
+   [
+    "bilan",
+    -0.6473684246553579
+   ]
+  ]
+ },
+ "clusters": [
+  {
+   "cluster": 0,
+   "mots_cles": [
+    "tremplin",
+    "tremplin pme",
+    "pme",
+    "bilan",
+    "led",
+    "bilan ges",
+    "compacteur",
+    "ges"
+   ],
+   "nb": 1774,
+   "total": 19136069.79,
+   "theme_dominant": "Transition des PME & accompagnement",
+   "part_theme_dominant": 0.6758737316798196
+  },
+  {
+   "cluster": 1,
+   "mots_cles": [
+    "ecologique via",
+    "accompagnement pme",
+    "pme transition",
+    "via",
+    "accompagnement",
+    "ecologique",
+    "transition ecologique",
+    "concernant"
+   ],
+   "nb": 216,
+   "total": 1190481.0899999999,
+   "theme_dominant": "Économie circulaire & déchets",
+   "part_theme_dominant": 0.48148148148148145
+  },
+  {
+   "cluster": 2,
+   "mots_cles": [
+    "programme",
+    "periode",
+    "mois",
+    "actions",
+    "programme actions",
+    "mission",
+    "charge mission",
+    "charge"
+   ],
+   "nb": 1505,
+   "total": 573295619.35,
+   "theme_dominant": "Recherche & innovation",
+   "part_theme_dominant": 0.22059800664451829
+  },
+  {
+   "cluster": 3,
+   "mots_cles": [
+    "mobilite",
+    "mobilite durable",
+    "plan mobilite",
+    "mobilite douce",
+    "douce",
+    "plan",
+    "tenmod",
+    "durable"
+   ],
+   "nb": 369,
+   "total": 105357093.81,
+   "theme_dominant": "Mobilité & transport",
+   "part_theme_dominant": 0.991869918699187
+  },
+  {
+   "cluster": 4,
+   "mots_cles": [
+    "peuplement",
+    "forestier peuplement",
+    "renouvellement forestier",
+    "forestier",
+    "renouvellement",
+    "peuplement sinistre",
+    "sinistre",
+    "pauvre"
+   ],
+   "nb": 1970,
+   "total": 57809153.38,
+   "theme_dominant": "Agriculture, alimentation & forêt",
+   "part_theme_dominant": 0.9984771573604061
+  },
+  {
+   "cluster": 5,
+   "mots_cles": [
+    "solaire",
+    "solaire thermique",
+    "thermique",
+    "installation solaire",
+    "rehabilitation",
+    "installation",
+    "faisabilite solaire",
+    "rehabilitation solaire"
+   ],
+   "nb": 490,
+   "total": 49330178.38,
+   "theme_dominant": "Chaleur renouvelable & géothermie",
+   "part_theme_dominant": 0.8877551020408163
+  },
+  {
+   "cluster": 6,
+   "mots_cles": [
+    "geothermie",
+    "faisabilite geothermie",
+    "faisabilite",
+    "geothermie sondes",
+    "installation geothermie",
+    "sondes",
+    "installation",
+    "geothermie surface"
+   ],
+   "nb": 807,
+   "total": 39775565.099999994,
+   "theme_dominant": "Chaleur renouvelable & géothermie",
+   "part_theme_dominant": 0.9714993804213135
+  },
+  {
+   "cluster": 7,
+   "mots_cles": [
+    "ftd camping",
+    "camping",
+    "ftd",
+    "lac",
+    "domaine",
+    "ile",
+    "val",
+    "bleu"
+   ],
+   "nb": 241,
+   "total": 2972078.86,
+   "theme_dominant": "Tourisme durable",
+   "part_theme_dominant": 0.8049792531120332
+  },
+  {
+   "cluster": 8,
+   "mots_cles": [
+    "pas",
+    "pacte",
+    "pacte industrie",
+    "indiv",
+    "industrie",
+    "act",
+    "industrie indiv",
+    "act pas"
+   ],
+   "nb": 680,
+   "total": 17745667.009999998,
+   "theme_dominant": "Industrie & décarbonation",
+   "part_theme_dominant": 0.7764705882352941
+  },
+  {
+   "cluster": 9,
+   "mots_cles": [
+    "faisabilite",
+    "developpement",
+    "energetique",
+    "accompagnement",
+    "creation",
+    "ecoconception",
+    "dechets",
+    "production"
+   ],
+   "nb": 21608,
+   "total": 7536733755.2,
+   "theme_dominant": "Économie circulaire & déchets",
+   "part_theme_dominant": 0.18928174750092558
+  },
+  {
+   "cluster": 10,
+   "mots_cles": [
+    "acquisition",
+    "vehicules lourds",
+    "lourds",
+    "lourds electriques",
+    "vehicules",
+    "lourd electrique",
+    "vehicule lourd",
+    "lourd"
+   ],
+   "nb": 506,
+   "total": 187589609.21,
+   "theme_dominant": "Mobilité & transport",
+   "part_theme_dominant": 0.9664031620553359
+  },
+  {
+   "cluster": 11,
+   "mots_cles": [
+    "aap",
+    "ftd aap",
+    "orplast",
+    "slow",
+    "aap theses",
+    "theses",
+    "hors foyer",
+    "tri hors"
+   ],
+   "nb": 1489,
+   "total": 191956530.72,
+   "theme_dominant": "Économie circulaire & déchets",
+   "part_theme_dominant": 0.3834788448623237
+  },
+  {
+   "cluster": 12,
+   "mots_cles": [
+    "methanisation",
+    "unite methanisation",
+    "unite",
+    "injection",
+    "agricole",
+    "methanisation agricole",
+    "construction unite",
+    "methanisation injection"
+   ],
+   "nb": 551,
+   "total": 149565496.72,
+   "theme_dominant": "Biogaz, hydrogène & électricité renouvelable",
+   "part_theme_dominant": 0.8294010889292196
+  },
+  {
+   "cluster": 13,
+   "mots_cles": [
+    "tremplin transition",
+    "transition ecologique",
+    "ecologique",
+    "transition",
+    "ecologique pme",
+    "tremplin",
+    "pme",
+    "cc"
+   ],
+   "nb": 1495,
+   "total": 17767920.85,
+   "theme_dominant": "Transition des PME & accompagnement",
+   "part_theme_dominant": 0.8133779264214047
+  },
+  {
+   "cluster": 14,
+   "mots_cles": [
+    "chaleur",
+    "reseau chaleur",
+    "reseau",
+    "chaleur fatale",
+    "fatale",
+    "faisabilite",
+    "recuperation chaleur",
+    "recuperation"
+   ],
+   "nb": 1669,
+   "total": 1519559109.58,
+   "theme_dominant": "Chaleur renouvelable & géothermie",
+   "part_theme_dominant": 0.6291192330736968
+  },
+  {
+   "cluster": 15,
+   "mots_cles": [
+    "biodechets",
+    "fonds",
+    "tourisme durable",
+    "tourisme",
+    "tri source",
+    "source",
+    "fonds tourisme",
+    "source biodechets"
+   ],
+   "nb": 1004,
+   "total": 157223820.5,
+   "theme_dominant": "Économie circulaire & déchets",
+   "part_theme_dominant": 0.6424302788844621
+  },
+  {
+   "cluster": 16,
+   "mots_cles": [
+    "ftd",
+    "hr",
+    "ftd hr",
+    "hotel",
+    "gite",
+    "ftd gite",
+    "domaine",
+    "logis"
+   ],
+   "nb": 1887,
+   "total": 29996337.07,
+   "theme_dominant": "Tourisme durable",
+   "part_theme_dominant": 0.7816640169581346
+  },
+  {
+   "cluster": 17,
+   "mots_cles": [
+    "avelo",
+    "velo",
+    "services",
+    "etudes",
+    "avelo axes",
+    "axes",
+    "services velo",
+    "cyclable"
+   ],
+   "nb": 1078,
+   "total": 49549345.45,
+   "theme_dominant": "Mobilité & transport",
+   "part_theme_dominant": 0.8831168831168831
+  },
+  {
+   "cluster": 18,
+   "mots_cles": [
+    "energie",
+    "bois energie",
+    "bois",
+    "climat",
+    "climat air",
+    "conseillers energie",
+    "air energie",
+    "conseillers"
+   ],
+   "nb": 995,
+   "total": 132225539.51000002,
+   "theme_dominant": "Transition des PME & accompagnement",
+   "part_theme_dominant": 0.192964824120603
+  },
+  {
+   "cluster": 19,
+   "mots_cles": [
+    "chaufferie",
+    "biomasse",
+    "chaufferie biomasse",
+    "faisabilite chaufferie",
+    "faisabilite",
+    "installation",
+    "chaufferie bois",
+    "site"
+   ],
+   "nb": 1011,
+   "total": 1507616303.88,
+   "theme_dominant": "Chaleur renouvelable & géothermie",
+   "part_theme_dominant": 0.8733926805143423
+  }
+ ],
+ "par_annee": [
+  {
+   "annee": 2021,
+   "nb": 7881,
+   "total": 1384115802.52
+  },
+  {
+   "annee": 2022,
+   "nb": 8210,
+   "total": 1673770363.9
+  },
+  {
+   "annee": 2023,
+   "nb": 6461,
+   "total": 2204779117.25
+  },
+  {
+   "annee": 2024,
+   "nb": 8549,
+   "total": 2209097357.56
+  },
+  {
+   "annee": 2025,
+   "nb": 6747,
+   "total": 2356641863.58
+  },
+  {
+   "annee": 2026,
+   "nb": 3497,
+   "total": 2517991170.65
+  }
+ ],
+ "par_theme": [
+  {
+   "theme": "Chaleur renouvelable & géothermie",
+   "nb": 5553,
+   "total": 3177007437.68,
+   "median": 21000.0
+  },
+  {
+   "theme": "Mobilité & transport",
+   "nb": 5676,
+   "total": 3031362406.39,
+   "median": 62545.0
+  },
+  {
+   "theme": "Industrie & décarbonation",
+   "nb": 2944,
+   "total": 2627663406.19,
+   "median": 25458.695
+  },
+  {
+   "theme": "Économie circulaire & déchets",
+   "nb": 5995,
+   "total": 1120386574.2,
+   "median": 32220.0
+  },
+  {
+   "theme": "Autres",
+   "nb": 3804,
+   "total": 622850640.55,
+   "median": 42097.11
+  },
+  {
+   "theme": "Biogaz, hydrogène & électricité renouvelable",
+   "nb": 1805,
+   "total": 560694501.83,
+   "median": 33967.0
+  },
+  {
+   "theme": "Recherche & innovation",
+   "nb": 2708,
+   "total": 541518708.41,
+   "median": 35161.325
+  },
+  {
+   "theme": "Agriculture, alimentation & forêt",
+   "nb": 3663,
+   "total": 259096765.29,
+   "median": 24684.0
+  },
+  {
+   "theme": "Bâtiment, urbanisme & friches",
+   "nb": 1077,
+   "total": 184787272.98,
+   "median": 41960.0
+  },
+  {
+   "theme": "Transition des PME & accompagnement",
+   "nb": 4791,
+   "total": 162651802.94,
+   "median": 8000.0
+  },
+  {
+   "theme": "Tourisme durable",
+   "nb": 3329,
+   "total": 58376159.0,
+   "median": 11288.0
+  }
+ ],
+ "par_type": [
+  {
+   "type_projet": "Accompagnement / animation",
+   "nb": 4187,
+   "total": 365075138.57,
+   "median": 37448.0
+  },
+  {
+   "type_projet": "Investissement / déploiement",
+   "nb": 23644,
+   "total": 9431505410.7,
+   "median": 29446.14
+  },
+  {
+   "type_projet": "Recherche / appel à projets",
+   "nb": 3669,
+   "total": 2097606307.0,
+   "median": 90000.0
+  },
+  {
+   "type_projet": "Étude / diagnostic",
+   "nb": 9845,
+   "total": 452208819.19,
+   "median": 13392.0
+  }
+ ],
+ "par_benef": [
+  {
+   "type_benef": "Association",
+   "nb": 1112,
+   "total": 111033061.95,
+   "median": 37324.46
+  },
+  {
+   "type_benef": "Collectivité",
+   "nb": 7641,
+   "total": 1494171023.25,
+   "median": 29855.0
+  },
+  {
+   "type_benef": "Entreprise / autre",
+   "nb": 29632,
+   "total": 9421912254.32,
+   "median": 22585.0
+  },
+  {
+   "type_benef": "Exploitation agricole",
+   "nb": 310,
+   "total": 15069079.36,
+   "median": 18989.86
+  },
+  {
+   "type_benef": "Établissement public / recherche / consulaire",
+   "nb": 2650,
+   "total": 1304210256.58,
+   "median": 55898.44
+  }
+ ],
+ "top_benef": [
+  {
+   "beneficiaire": "AGENCE DE SERVICES ET DE PAIEMENT",
+   "total": 730582690.75,
+   "nb": 2
+  },
+  {
+   "beneficiaire": "HEIDELBERG MATERIALS FRANCE CIMENTS",
+   "total": 367729124.5,
+   "nb": 11
+  },
+  {
+   "beneficiaire": "ARCELORMITTAL MEDITERRANEE",
+   "total": 238687104.02,
+   "nb": 4
+  },
+  {
+   "beneficiaire": "VICAT",
+   "total": 209863490.53,
+   "nb": 7
+  },
+  {
+   "beneficiaire": "LAFARGE CIMENTS",
+   "total": 193259737.12,
+   "nb": 7
+  },
+  {
+   "beneficiaire": "ENGIE ENERGIE SERVICES",
+   "total": 126598432.17999999,
+   "nb": 68
+  },
+  {
+   "beneficiaire": "GRAND PORT MARITIME DE MARSEILLE",
+   "total": 87410674.0,
+   "nb": 3
+  },
+  {
+   "beneficiaire": "NACRE",
+   "total": 77200000.0,
+   "nb": 1
+  },
+  {
+   "beneficiaire": "FLOWATT",
+   "total": 75000000.0,
+   "nb": 1
+  },
+  {
+   "beneficiaire": "ELM",
+   "total": 68764454.0,
+   "nb": 3
+  },
+  {
+   "beneficiaire": "DALKIA",
+   "total": 61708043.769999996,
+   "nb": 45
+  },
+  {
+   "beneficiaire": "GRAND PORT MARITIME DE NANTES SAINT-NAZAIRE",
+   "total": 61363552.58,
+   "nb": 3
+  },
+  {
+   "beneficiaire": "BIOFELY",
+   "total": 60455339.04,
+   "nb": 13
+  },
+  {
+   "beneficiaire": "BRESTPORT",
+   "total": 58845459.78,
+   "nb": 3
+  },
+  {
+   "beneficiaire": "REGION GRAND EST",
+   "total": 54916347.97,
+   "nb": 21
+  }
+ ],
+ "gros_dossiers": [
+  {
+   "annee": 2026,
+   "beneficiaire": "HEIDELBERG MATERIALS FRANCE CIMENTS",
+   "theme": "Industrie & décarbonation",
+   "objet": "Décarbonation profonde de la cimenterie d'Airvault via principalement le recours à la technologie de capture de CO2",
+   "montant": 308973512.0
+  },
+  {
+   "annee": 2025,
+   "beneficiaire": "ARCELORMITTAL MEDITERRANEE",
+   "theme": "Industrie & décarbonation",
+   "objet": "Construction, la mise en service et l’exploitation, sur le site du Bénéficiaire à Fos-sur-Mer, d’un four à arc électrique et de ses auxiliai",
+   "montant": 221820037.0
+  },
+  {
+   "annee": 2026,
+   "beneficiaire": "VICAT",
+   "theme": "Industrie & décarbonation",
+   "objet": "Carbone Capture",
+   "montant": 189929935.0
+  },
+  {
+   "annee": 2026,
+   "beneficiaire": "LAFARGE CIMENTS",
+   "theme": "Industrie & décarbonation",
+   "objet": "Production à grande échelle de ciment décarboné, s’appuyant sur la combinaison d’une technologie d’argile calcinée avec une technologie de C",
+   "montant": 170000667.0
+  },
+  {
+   "annee": 2026,
+   "beneficiaire": "GRAND PORT MARITIME DE MARSEILLE",
+   "theme": "Mobilité & transport",
+   "objet": "Développement d'infrastructures portuaires  au sein d’une zone en friche permettant l’assemblage de 15 flotteurs",
+   "montant": 82321274.0
+  },
+  {
+   "annee": 2025,
+   "beneficiaire": "NACRE",
+   "theme": "Industrie & décarbonation",
+   "objet": "construction d'une unité de production industrielle de bioéthanol avancé",
+   "montant": 77200000.0
+  },
+  {
+   "annee": 2024,
+   "beneficiaire": "FLOWATT",
+   "theme": "Biogaz, hydrogène & électricité renouvelable",
+   "objet": "Dossier lié Axe 2 :2382D0589 - Ferme Pilote Hydroliennes du Raz Blanchard",
+   "montant": 75000000.0
+  },
+  {
+   "annee": 2026,
+   "beneficiaire": "GRAND PORT MARITIME DE NANTES SAINT-NAZAIRE",
+   "theme": "Mobilité & transport",
+   "objet": "Développement d'une nouvelle infrastructure portuaire visant le stockage de composants d'éoliennes ainsi que le montage, l'intégration d' éo",
+   "montant": 59560200.0
+  },
+  {
+   "annee": 2026,
+   "beneficiaire": "BRESTPORT",
+   "theme": "Mobilité & transport",
+   "objet": "Développement de solutions portuaires sur le port de Brest permettant l'assemblage  jusqu'à 30 flotteurs/an.",
+   "montant": 58063775.0
+  },
+  {
+   "annee": 2024,
+   "beneficiaire": "ELM",
+   "theme": "Chaleur renouvelable & géothermie",
+   "objet": "Création d'une chaufferie bois de 48 MW sur Vaulx-en-Velin et extensions de 20 km du réseau sur la commune de Saint Priest et autres antenne",
+   "montant": 53156000.0
+  },
+  {
+   "annee": 2025,
+   "beneficiaire": "ENERGIE VERTE DE CAEN LA MER",
+   "theme": "Chaleur renouvelable & géothermie",
+   "objet": "Extension du réseau de chaleur Caen Nord et mise en place de deux chaufferies biomasse - Caen-la-mer (14)",
+   "montant": 49575420.0
+  },
+  {
+   "annee": 2021,
+   "beneficiaire": "BPIFRANCE PARTICIPATIONS",
+   "theme": "Industrie & décarbonation",
+   "objet": "Diag Action - Bpifrance - Convention de mandat en gestion déléguée (décarbon'action, écoflux, écoconception, Perf'Immo et Adaptation)",
+   "montant": 49486540.0
+  },
+  {
+   "annee": 2026,
+   "beneficiaire": "SEMOP PORT LA NOUVELLE",
+   "theme": "Mobilité & transport",
+   "objet": "Projet d'infrastructures supplémentaires venant compléter le môle vert, dédié exclusivement au développement de l'éolien flottant avec 40ha ",
+   "montant": 48240444.0
+  },
+  {
+   "annee": 2023,
+   "beneficiaire": "EVOS",
+   "theme": "Chaleur renouvelable & géothermie",
+   "objet": "Extension du réseau de chaleur Hautepierre avec installation production EnR (géothermie + biomasse) (67)",
+   "montant": 43000000.0
+  },
+  {
+   "annee": 2025,
+   "beneficiaire": "SAINT-GOBAIN PAM CANALISATION",
+   "theme": "Industrie & décarbonation",
+   "objet": "Fonte ductile à faibles émissions de CO2",
+   "montant": 42555000.0
+  },
+  {
+   "annee": 2025,
+   "beneficiaire": "M2A ENERGIES",
+   "theme": "Mobilité & transport",
+   "objet": "Investissement/Création d'un réseau de récupération et de transport de chaleur fatale par la SEM M2A Energies (68)",
+   "montant": 42300000.0
+  },
+  {
+   "annee": 2023,
+   "beneficiaire": "OFFICE NATIONAL DES FORETS",
+   "theme": "Agriculture, alimentation & forêt",
+   "objet": "Mise en œuvre du renouvellement forestier dans les forêts domaniales de métropole",
+   "montant": 40000000.0
+  },
+  {
+   "annee": 2023,
+   "beneficiaire": "EQIOM",
+   "theme": "Industrie & décarbonation",
+   "objet": "Installation d'un four innovant « oxyfuel-ready » remplaçant les 2 fours existants à voie humide à LUMBRES (62) - HDF",
+   "montant": 39998000.0
+  },
+  {
+   "annee": 2025,
+   "beneficiaire": "ENERSUD - SOCIETE DE RENNES METROPOLE",
+   "theme": "Chaleur renouvelable & géothermie",
+   "objet": "Extension RCU Rennes Sud par ENERSUD Rennes Métropole (35)",
+   "montant": 39000000.0
+  },
+  {
+   "annee": 2023,
+   "beneficiaire": "STRASBOURG CENTRE ENERGIES",
+   "theme": "Industrie & décarbonation",
+   "objet": "Extension du réseau de chaleur de Strasbourg centre (chaleur fatale) (67)",
+   "montant": 38000000.0
+  },
+  {
+   "annee": 2026,
+   "beneficiaire": "MANS NORD ENR'GIE",
+   "theme": "Chaleur renouvelable & géothermie",
+   "objet": "Création chaufferie biomasse et réseau de chaleur au Mans (72)",
+   "montant": 36006629.0
+  },
+  {
+   "annee": 2025,
+   "beneficiaire": "SOLEV",
+   "theme": "Chaleur renouvelable & géothermie",
+   "objet": "Création d’un réseau de chaleur alimenté par une chaufferie biomasse et une STEP dans le Sud-Ouest Lyonnais (69)",
+   "montant": 35587000.0
+  },
+  {
+   "annee": 2021,
+   "beneficiaire": "PARC EOLIEN OFFSHORE DE PROVENCE GRAND LARGE",
+   "theme": "Autres",
+   "objet": "Projet VERTIMED",
+   "montant": 34316460.0
+  },
+  {
+   "annee": 2024,
+   "beneficiaire": "ROQUETTE FRERES",
+   "theme": "Chaleur renouvelable & géothermie",
+   "objet": "Construction d'une installation biomasse sur le site de Roquette à Lestrem (BCIAT 2021)",
+   "montant": 33459162.0
+  },
+  {
+   "annee": 2025,
+   "beneficiaire": "RESEAU DE CHALEUR DE LA CLUSE DE CHAMBERY R3C",
+   "theme": "Chaleur renouvelable & géothermie",
+   "objet": "Extension du réseau de chaleur de Chambéry sur quatre communes, récupération de chaleur et création d'une chaufferie biomasse (73)",
+   "montant": 31400000.0
+  },
+  {
+   "annee": 2026,
+   "beneficiaire": "SPECIALTY OPERATIONS FRANCE",
+   "theme": "Industrie & décarbonation",
+   "objet": "Production de vapeur décarbonée",
+   "montant": 30528943.0
+  },
+  {
+   "annee": 2026,
+   "beneficiaire": "CLICHY LIVRY CHALEUR",
+   "theme": "Chaleur renouvelable & géothermie",
+   "objet": "Création d'un réseau de chaleur sur les communes de Clichy-sous-Bois et Livry-Gargan (93) alimenté par une géothermie profonde.",
+   "montant": 30200962.0
+  },
+  {
+   "annee": 2025,
+   "beneficiaire": "CARBIOS 54",
+   "theme": "Économie circulaire & déchets",
+   "objet": "INTER-ZYME",
+   "montant": 30000000.0
+  },
+  {
+   "annee": 2026,
+   "beneficiaire": "ESTUAIRE SAINT-NAZAIRE ENERGIES RENOUVELABLES",
+   "theme": "Industrie & décarbonation",
+   "objet": "Création de réseau de chaleur, récupération de chaleur fatale et installation chaufferie bois à Saint-Nazaire (44)",
+   "montant": 30000000.0
+  },
+  {
+   "annee": 2026,
+   "beneficiaire": "BIOTJET",
+   "theme": "Mobilité & transport",
+   "objet": "BioTJet - Première usine de production à grande échelle (>100 kta) de Biocarburants avancés et de synthèses en France",
+   "montant": 29953053.0
+  },
+  {
+   "annee": 2026,
+   "beneficiaire": "LA REGIE DU CHAUFFAGE URBAIN",
+   "theme": "Chaleur renouvelable & géothermie",
+   "objet": "Extension du réseau de chaleur de Fontenay-sous-Bois (94) et verdissement par géothermie profonde et biomasse.",
+   "montant": 29680000.0
+  },
+  {
+   "annee": 2025,
+   "beneficiaire": "RESEAU TERRA CONFORT",
+   "theme": "Chaleur renouvelable & géothermie",
+   "objet": "Création du réseau de chaleur de Châtenay-Malabry et du Plessis-Robinson (92) alimenté par une géothermie profonde.",
+   "montant": 29250000.0
+  },
+  {
+   "annee": 2024,
+   "beneficiaire": "ORISTEAM",
+   "theme": "Chaleur renouvelable & géothermie",
+   "objet": "Création d'une chaufferie CSR  sur site  de TEREOS",
+   "montant": 29120000.0
+  },
+  {
+   "annee": 2024,
+   "beneficiaire": "SEER (SOCIETE D'EXPLOITATION DES ENERGIES RENOUVELABLES)",
+   "theme": "Chaleur renouvelable & géothermie",
+   "objet": "Réalisation d'un nouveau doublet de géothermie profonde au dogger à Viry-Châtillon, mise en place de pompes à chaleur sur géothermie profond",
+   "montant": 27755440.0
+  },
+  {
+   "annee": 2025,
+   "beneficiaire": "VERSO ENERGY",
+   "theme": "Mobilité & transport",
+   "objet": "Développement d'une filière française de production de carburant d'aviation durable (e-SAF)",
+   "montant": 27169308.0
+  },
+  {
+   "annee": 2026,
+   "beneficiaire": "GEOSUD92",
+   "theme": "Chaleur renouvelable & géothermie",
+   "objet": "Création d'un réseau de chaleur sur les communes de Fontenay-aux-Roses, Sceaux et Bourg-la-Reine (92) alimenté par une géothermie profonde.",
+   "montant": 25598400.0
+  },
+  {
+   "annee": 2025,
+   "beneficiaire": "ENERGIE VERTE DE GARGES",
+   "theme": "Chaleur renouvelable & géothermie",
+   "objet": "Création du réseau de chaleur de Garges-Lès-Gonesse alimenté par géothermie profonde et pompes à chaleur sur eaux usées.",
+   "montant": 25062867.0
+  },
+  {
+   "annee": 2026,
+   "beneficiaire": "ILENERGIE",
+   "theme": "Industrie & décarbonation",
+   "objet": "Investissement pour l'extension du réseau de chaleur de Lille (+ 415 923 MWh/an injectés) avec productions biomasse et chaleur fatale (+ 481",
+   "montant": 25000000.0
+  },
+  {
+   "annee": 2024,
+   "beneficiaire": "SWISS KRONO SAS",
+   "theme": "Industrie & décarbonation",
+   "objet": "Construction d'une installation biomasse sur le site de Swiss Krono à Fargues-sur-Ourbise (47).",
+   "montant": 24802000.0
+  },
+  {
+   "annee": 2024,
+   "beneficiaire": "DK 14",
+   "theme": "Industrie & décarbonation",
+   "objet": "Construction d'une installation biomasse sur le site de Placoplatre à Vaujours (BCIAT 2023)",
+   "montant": 24314918.0
+  }
+ ]
+}

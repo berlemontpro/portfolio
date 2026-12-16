@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aides ADEME en données</title>
+<meta name="description" content="Tableau de bord interactif sur les 41 345 aides financières de l'ADEME de 2021 à décembre 2026 : montants par thème, année, type de projet et de bénéficiaire, concentration des dossiers, plus gros dossiers et un modèle d'estimation du montant. Projet de portfolio data, données ouvertes data.gouv.fr.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Concept : une page d'analyse lisible d'un trait, du constat (concentration) vers le détail, puis la méthode.
+   Une seule teinte de données (bleu), le gris pour la référence, aucun autre accent. */
+:root{
+  --bg:#f3f5f8; --surface:#ffffff; --ink:#191919; --ink2:#5d6470; --line:#e1e5ec; --grid:#eef0f4;
+  --s1:#257de0; --s1-soft:#cce3fd; --ref:#9aa3b2; --warn:#b4540a; --focus:#257de0;
+  --font-display:'Space Grotesk','Inter',system-ui,sans-serif; --font-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#101215; --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --line:#2a2d33; --grid:#23262b;
+  --s1:#338ced; --s1-soft:#1b3a5e; --ref:#6f7787; --warn:#f0a35e; --focus:#6aabf1; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#101215; --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --line:#2a2d33; --grid:#23262b;
+  --s1:#338ced; --s1-soft:#1b3a5e; --ref:#6f7787; --warn:#f0a35e; --focus:#6aabf1; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.55;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(1.7rem,4.2vw,2.5rem);line-height:1.12;font-weight:700}
+h2{font-size:1.2rem;font-weight:600}
+h3{font-size:1rem;font-weight:600}
+.lead{color:var(--ink2);max-width:68ch;margin:10px 0 0}
+.eyebrow{font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;color:var(--ink2);font-weight:600}
+.filters{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:flex-end;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.fgroup{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fgroup>label,.fgroup>span.lbl{font-size:.75rem;color:var(--ink2);font-weight:600;letter-spacing:.03em}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--s1);border-color:var(--s1);color:#fff}
+select{font:inherit;font-size:.9rem;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px;max-width:100%}
+.check{display:flex;gap:8px;align-items:center;font-size:.9rem}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+.kpi .v{font-family:var(--font-display);font-size:1.7rem;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi .l{color:var(--ink2);font-size:.82rem;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card.wide{grid-column:1/-1}
+.card header{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.card .sub{color:var(--ink2);font-size:.84rem;margin:2px 0 0}
+.tglbtn{font:inherit;font-size:.78rem;color:var(--ink2);background:none;border:1px solid var(--line);border-radius:6px;padding:3px 8px;cursor:pointer;white-space:nowrap}
+.tglbtn[aria-pressed="true"]{color:var(--ink);border-color:var(--ink2)}
+.bars{display:flex;flex-direction:column;gap:7px}
+.brow{display:grid;grid-template-columns:minmax(90px,38%) 1fr;gap:10px;align-items:center;font-size:.86rem}
+.brow .name{min-width:0;overflow-wrap:anywhere;line-height:1.25}
+.btrack{position:relative;height:18px;display:flex;align-items:center;gap:8px}
+.bfill{height:14px;background:var(--s1);border-radius:0 4px 4px 0;min-width:2px}
+.bval{font-variant-numeric:tabular-nums;color:var(--ink2);font-size:.8rem;white-space:nowrap}
+.brow:hover .bfill,.brow:focus .bfill{filter:brightness(1.15)}
+.cols{display:flex;align-items:flex-end;gap:10px;height:210px;padding-top:22px;border-bottom:1px solid var(--line)}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}
+.col .cbar{width:min(56px,80%);background:var(--s1);border-radius:4px 4px 0 0}
+.col:hover .cbar{filter:brightness(1.15)}
+.col .cv{font-size:.74rem;color:var(--ink2);font-variant-numeric:tabular-nums;margin-bottom:3px;white-space:nowrap}
+.xl{display:flex;gap:10px}.xl div{flex:1;text-align:center;font-size:.78rem;color:var(--ink2);min-width:0}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:var(--font-body);fill:var(--ink2);font-size:11px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.84rem}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ink2);font-weight:600;font-size:.76rem;letter-spacing:.03em}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{color:var(--ink2);font-size:.82rem}
+.callout{border-left:3px solid var(--s1);padding:2px 0 2px 14px;margin:0;max-width:70ch}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+ul.tight{margin:6px 0 0;padding-left:18px}ul.tight li{margin:3px 0}
+code{font-size:.85em;background:var(--grid);padding:1px 5px;border-radius:4px}
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:var(--bg);font-size:.8rem;line-height:1.35;padding:6px 9px;border-radius:6px;max-width:260px;opacity:0;transition:opacity .08s}
+#loading{color:var(--ink2)}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.brow{grid-template-columns:minmax(80px,42%) 1fr}}
+@media (prefers-reduced-motion:reduce){#tip{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p style="margin:0;font-size:.9rem"><a href="../index.html" style="color:var(--ink2)">&larr; Retour au portfolio</a></p>
+  <header>
+    <div class="eyebrow">Projet data · données ouvertes ADEME (data.gouv.fr)</div>
+    <h1>Où va l'argent de la transition écologique&nbsp;?</h1>
+    <p class="lead">41 345 aides financières de l'ADEME accordées entre janvier 2021 et décembre 2026, regardées sous l'angle de ce qui finance quoi, qui reçoit, et à quel point quelques dossiers dominent le total.</p>
+  </header>
+
+  <p id="loading" role="status">Chargement des données…</p>
+
+  <section id="app" hidden aria-label="Tableau de bord">
+    <div class="filters" role="group" aria-label="Filtres">
+      <div class="fgroup"><span class="lbl" id="ylbl">Année de la convention</span><div class="chips" id="years" aria-labelledby="ylbl"></div></div>
+      <div class="fgroup"><label for="fTheme">Thème</label><select id="fTheme"></select></div>
+      <div class="fgroup"><label for="fBenef">Type de bénéficiaire</label><select id="fBenef"></select></div>
+      <label class="check" for="fAsp"><input type="checkbox" id="fAsp"> Exclure l'Agence de services et de paiement (730 M€ de leasing social de voitures électriques)</label>
+    </div>
+
+    <div class="kpis" style="margin-top:16px" id="kpis"></div>
+
+    <div class="grid" style="margin-top:16px">
+      <article class="card wide" id="c-conc"><header><div><h2>Quelques dossiers pèsent presque tout</h2><p class="sub" id="conc-sub"></p></div><button class="tglbtn" aria-pressed="false" data-for="conc">Voir en tableau</button></header><div class="viz"></div><div class="tbl" hidden></div></article>
+
+      <article class="card" id="c-theme"><header><div><h3>Montant par thème</h3><p class="sub">Thème attribué d'après l'intitulé de l'aide</p></div><button class="tglbtn" aria-pressed="false" data-for="theme">Voir en tableau</button></header><div class="viz"></div><div class="tbl" hidden></div></article>
+
+      <article class="card" id="c-year"><header><div><h3>Montant par année</h3><p class="sub">2026 couvre jusqu'au 11 décembre</p></div><button class="tglbtn" aria-pressed="false" data-for="year">Voir en tableau</button></header><div class="viz"></div><div class="tbl" hidden></div></article>
+
+      <article class="card" id="c-type"><header><div><h3>Montant par nature de projet</h3><p class="sub">Étude, investissement, recherche, accompagnement</p></div><button class="tglbtn" aria-pressed="false" data-for="type">Voir en tableau</button></header><div class="viz"></div><div class="tbl" hidden></div></article>
+
+      <article class="card" id="c-benef"><header><div><h3>Montant par type de bénéficiaire</h3><p class="sub">Type déduit du nom du bénéficiaire</p></div><button class="tglbtn" aria-pressed="false" data-for="benef">Voir en tableau</button></header><div class="viz"></div><div class="tbl" hidden></div></article>
+
+      <article class="card" id="c-size"><header><div><h3>Combien d'aides par taille de montant</h3><p class="sub" id="size-sub"></p></div><button class="tglbtn" aria-pressed="false" data-for="size">Voir en tableau</button></header><div class="viz"></div><div class="tbl" hidden></div></article>
+
+      <article class="card" id="c-dept"><header><div><h3>Départements les plus aidés</h3><p class="sub" id="dept-sub"></p></div><button class="tglbtn" aria-pressed="false" data-for="dept">Voir en tableau</button></header><div class="viz"></div><div class="tbl" hidden></div></article>
+    </div>
+
+    <article class="card" style="margin-top:16px">
+      <header><div><h2>Les 15 plus gros dossiers</h2><p class="sub">Hors Agence de services et de paiement. Ne dépend pas des filtres.</p></div></header>
+      <div class="tbl"><table id="gros"></table></div>
+    </article>
+
+    <article class="card" style="margin-top:16px" id="model">
+      <h2>Peut-on deviner le montant d'une aide d'après son intitulé&nbsp;?</h2>
+      <div id="model-body"></div>
+    </article>
+
+    <article class="card" style="margin-top:16px">
+      <h2>Méthode et limites</h2>
+      <ul class="tight">
+        <li><strong>Source</strong> : « Les aides financières de l'ADEME », data.gouv.fr, Licence Ouverte 2.0. Chaque ligne est une aide versée à un bénéficiaire ; une décision peut compter plusieurs lignes (36 311 décisions pour 41 345 lignes).</li>
+        <li><strong>Thèmes, nature de projet et type de bénéficiaire</strong> ne figurent pas dans le fichier : je les ai déduits par règles de mots-clés sur l'intitulé et le nom. C'est approximatif. Environ 9&nbsp;% des aides restent dans « Autres » et certains dossiers sont à la frontière de deux thèmes (par exemple des infrastructures portuaires pour l'éolien flottant, classées en mobilité).</li>
+        <li><strong>Département</strong> : repéré seulement quand l'intitulé le mentionne, soit 47&nbsp;% des aides. Le fichier ne contient ni région ni commune.</li>
+        <li><strong>Montants</strong> : ce sont des aides accordées à la date de convention, pas des sommes versées. Le total inclut des aides remboursables et des enveloppes versées à des intermédiaires.</li>
+        <li><strong>Outils</strong> : Python, pandas et scikit-learn pour le traitement, la classification et le modèle ; cette page en HTML et JavaScript.</li>
+      </ul>
+    </article>
+  </section>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script>
+(function(){
+  var YEARS=[2021,2022,2023,2024,2025,2026];
+  var D=null,R=null;
+  var st={years:new Set([0,1,2,3,4,5]),theme:'all',benef:'all',noAsp:false};
+  var $=function(s,el){return (el||document).querySelector(s)};
+  var tip=$('#tip');
+
+  function eur(v){
+    if(v>=1e9) return (v/1e9).toFixed(2).replace('.',',')+' Md€';
+    if(v>=1e6) return Math.round(v/1e6).toLocaleString('fr-FR')+' M€';
+    if(v>=1e3) return Math.round(v/1e3).toLocaleString('fr-FR')+' k€';
+    return Math.round(v).toLocaleString('fr-FR')+' €';
+  }
+  function nb(v){return Math.round(v).toLocaleString('fr-FR')}
+  function pct(v,d){return (v*100).toFixed(d==null?0:d).replace('.',',')+' %'}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+  function showTip(e,t){
+    tip.textContent=t;tip.style.opacity=1;
+    var x=e.clientX+14,y=e.clientY+14;
+    var w=tip.offsetWidth,h=tip.offsetHeight;
+    if(x+w>innerWidth-8)x=e.clientX-w-14;
+    if(y+h>innerHeight-8)y=e.clientY-h-14;
+    tip.style.left=Math.max(8,x)+'px';tip.style.top=Math.max(8,y)+'px';
+  }
+  document.addEventListener('mouseover',function(e){var t=e.target.closest('[data-tip]');if(t)showTip(e,t.getAttribute('data-tip'))});
+  document.addEventListener('mousemove',function(e){var t=e.target.closest('[data-tip]');if(t)showTip(e,t.getAttribute('data-tip'));else tip.style.opacity=0});
+  document.addEventListener('mouseout',function(e){if(!e.relatedTarget||!e.relatedTarget.closest||!e.relatedTarget.closest('[data-tip]'))tip.style.opacity=0});
+  document.addEventListener('focusin',function(e){var t=e.target.closest&&e.target.closest('[data-tip]');if(t){var r=t.getBoundingClientRect();showTip({clientX:r.left+r.width/2,clientY:r.top},t.getAttribute('data-tip'))}});
+  document.addEventListener('focusout',function(){tip.style.opacity=0});
+
+  /* ---------- agrégations ---------- */
+  function filtered(){
+    var out=[],rows=D.rows,th=st.theme==='all'?-1:+st.theme,be=st.benef==='all'?-1:+st.benef;
+    for(var i=0;i<rows.length;i++){
+      var r=rows[i];
+      if(!st.years.has(r[0]))continue;
+      if(th>=0&&r[1]!==th)continue;
+      if(be>=0&&r[3]!==be)continue;
+      if(st.noAsp&&r[6])continue;
+      out.push(r);
+    }
+    return out;
+  }
+  function groupBy(rows,idx,n){
+    var s=[],c=[];for(var i=0;i<n;i++){s.push(0);c.push(0)}
+    rows.forEach(function(r){var k=r[idx];if(k>=0){s[k]+=r[5];c[k]++}});
+    return {sum:s,cnt:c};
+  }
+
+  /* ---------- composants ---------- */
+  function barsHTML(items,fmt){
+    var max=Math.max.apply(null,items.map(function(i){return i.v}).concat([1]));
+    return '<div class="bars">'+items.map(function(i){
+      return '<div class="brow" tabindex="0" data-tip="'+esc(i.tip)+'"><div class="name">'+esc(i.label)+'</div><div class="btrack"><div class="bfill" style="width:'+(i.v/max*78).toFixed(1)+'%"></div><span class="bval">'+fmt(i.v)+'</span></div></div>';
+    }).join('')+'</div>';
+  }
+  function tableHTML(head,rows){
+    return '<table><thead><tr>'+head.map(function(h,i){return '<th class="'+(i?'n':'')+'">'+esc(h)+'</th>'}).join('')+'</tr></thead><tbody>'+
+      rows.map(function(r){return '<tr>'+r.map(function(c,i){return '<td class="'+(i?'n':'')+'">'+esc(c)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table>';
+  }
+  function put(id,viz,head,rows){
+    var card=$('#c-'+id);$('.viz',card).innerHTML=viz;$('.tbl',card).innerHTML=tableHTML(head,rows);
+  }
+
+  /* ---------- rendu ---------- */
+  function render(){
+    var rows=filtered(),n=rows.length;
+    var total=0;rows.forEach(function(r){total+=r[5]});
+    var sorted=rows.map(function(r){return r[5]}).sort(function(a,b){return b-a});
+    var asc=sorted.slice().reverse();
+    var med=n?(n%2?asc[(n-1)/2]:(asc[n/2-1]+asc[n/2])/2):0;
+    var k1=Math.max(1,Math.floor(n*.01)),top1=0;for(var i=0;i<k1&&i<n;i++)top1+=sorted[i];
+    var small=0,smallSum=0;sorted.forEach(function(v){if(v<1e5){small++;smallSum+=v}});
+
+    $('#kpis').innerHTML=
+      '<div class="kpi"><div class="v">'+eur(total)+'</div><div class="l">montant total des aides</div></div>'+
+      '<div class="kpi"><div class="v">'+nb(n)+'</div><div class="l">aides (lignes bénéficiaire)</div></div>'+
+      '<div class="kpi"><div class="v">'+eur(med)+'</div><div class="l">montant médian d\'une aide</div></div>'+
+      '<div class="kpi"><div class="v">'+(n&&total?pct(top1/total):'–')+'</div><div class="l">du total pour les 1&nbsp;% de plus grosses aides</div></div>';
+
+    if(!n){['conc','theme','year','type','benef','size','dept'].forEach(function(id){put(id,'<p class="note">Aucune aide pour cette sélection.</p>',['—'],[])});$('#conc-sub').textContent='';return}
+
+    /* concentration */
+    var W=640,H=300,L=44,Rr=16,T=14,B=38,iw=W-L-Rr,ih=H-T-B;
+    var pts=[[0,0]],cum=0,step=Math.max(1,Math.floor(n/220));
+    for(var j=0;j<n;j++){cum+=sorted[j];if(j%step===0||j===n-1)pts.push([(j+1)/n,cum/total])}
+    var px=function(x){return L+x*iw},py=function(y){return T+(1-y)*ih};
+    var path=pts.map(function(p,i){return (i?'L':'M')+px(p[0]).toFixed(1)+' '+py(p[1]).toFixed(1)}).join(' ');
+    var share=function(f){var k=Math.max(1,Math.round(n*f)),s=0;for(var i=0;i<k;i++)s+=sorted[i];return s/total};
+    var s1=share(.01),s10=share(.10),s25=share(.25);
+    var grid='';[0,.25,.5,.75,1].forEach(function(t){
+      grid+='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+py(t)+'" y2="'+py(t)+'" stroke="var(--grid)"/>'+
+        '<text x="'+(L-6)+'" y="'+(py(t)+4)+'" text-anchor="end">'+Math.round(t*100)+' %</text>'+
+        '<text x="'+px(t)+'" y="'+(H-T-B+T+18)+'" text-anchor="middle">'+Math.round(t*100)+' %</text>'});
+    var marks=[[.01,s1],[.10,s10]].map(function(m){
+      return '<g tabindex="0" data-tip="Les '+Math.round(m[0]*100)+' % de plus grosses aides pèsent '+pct(m[1])+' du montant total"><circle cx="'+px(m[0])+'" cy="'+py(m[1])+'" r="5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>'}).join('');
+    var viz='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Courbe de concentration : part cumulée des montants selon la part des aides, classées de la plus grosse à la plus petite">'+grid+
+      '<line x1="'+px(0)+'" y1="'+py(0)+'" x2="'+px(1)+'" y2="'+py(1)+'" stroke="var(--ref)" stroke-dasharray="4 4"/>'+
+      '<text x="'+px(.62)+'" y="'+(py(.62)+16)+'" fill="var(--ink2)" transform="rotate(-'+(Math.atan2(ih,iw)*180/Math.PI).toFixed(1)+' '+px(.62)+' '+(py(.62)+16)+')">si toutes les aides étaient égales</text>'+
+      '<path d="'+path+'" fill="none" stroke="var(--s1)" stroke-width="2.5" stroke-linejoin="round"/>'+marks+
+      '<text x="'+(px(.01)+10)+'" y="'+(py(s1)+14)+'" style="fill:var(--ink)">1 % des aides : '+pct(s1)+'</text>'+
+      '<text x="'+(px(.10)+10)+'" y="'+(py(s10)+16)+'" style="fill:var(--ink)">10 % des aides : '+pct(s10)+'</text>'+
+      '<text x="'+px(.5)+'" y="'+(H-4)+'" text-anchor="middle">part des aides, de la plus grosse à la plus petite</text></svg>';
+    $('#conc-sub').textContent='Part cumulée du montant total selon la part des aides, classées de la plus grosse à la plus petite. '+pct(small/n)+' des aides font moins de 100 k€ mais ne pèsent que '+pct(smallSum/total)+' du montant.';
+    put('conc',viz,['Part des aides (les plus grosses)','Part du montant total'],[['1 %',pct(s1,1)],['10 %',pct(s10,1)],['25 %',pct(s25,1)],['100 %','100 %']]);
+
+    /* thèmes */
+    var g=groupBy(rows,1,D.themes.length);
+    var items=D.themes.map(function(t,i){return {label:t,v:g.sum[i],c:g.cnt[i]}}).filter(function(x){return x.c>0}).sort(function(a,b){return b.v-a.v});
+    items.forEach(function(x){x.tip=x.label+' : '+eur(x.v)+' ('+pct(x.v/total,1)+' du total), '+nb(x.c)+' aides'});
+    put('theme',barsHTML(items,eur),['Thème','Montant','Aides'],items.map(function(x){return [x.label,eur(x.v),nb(x.c)]}));
+
+    /* années */
+    var gy=groupBy(rows,0,6),maxY=Math.max.apply(null,gy.sum.concat([1]));
+    var cols='<div class="cols">'+YEARS.map(function(y,i){
+      var h=gy.sum[i]/maxY*100;
+      return '<div class="col" tabindex="0" data-tip="'+y+' : '+eur(gy.sum[i])+', '+nb(gy.cnt[i])+' aides"><div class="cv">'+(gy.cnt[i]?eur(gy.sum[i]):'')+'</div><div class="cbar" style="height:'+(h*0.82).toFixed(1)+'%"></div></div>'}).join('')+'</div>'+
+      '<div class="xl">'+YEARS.map(function(y){return '<div>'+y+'</div>'}).join('')+'</div>';
+    put('year',cols,['Année','Montant','Aides'],YEARS.map(function(y,i){return [String(y),eur(gy.sum[i]),nb(gy.cnt[i])]}));
+
+    /* nature de projet */
+    var gp=groupBy(rows,2,D.types.length);
+    var ip=D.types.map(function(t,i){return {label:t,v:gp.sum[i],c:gp.cnt[i]}}).filter(function(x){return x.c>0}).sort(function(a,b){return b.v-a.v});
+    ip.forEach(function(x){x.tip=x.label+' : '+eur(x.v)+', '+nb(x.c)+' aides, '+eur(x.v/x.c)+' en moyenne'});
+    put('type',barsHTML(ip,eur),['Nature','Montant','Aides'],ip.map(function(x){return [x.label,eur(x.v),nb(x.c)]}));
+
+    /* bénéficiaires */
+    var gb=groupBy(rows,3,D.benefs.length);
+    var ib=D.benefs.map(function(t,i){return {label:t,v:gb.sum[i],c:gb.cnt[i]}}).filter(function(x){return x.c>0}).sort(function(a,b){return b.v-a.v});
+    ib.forEach(function(x){x.tip=x.label+' : '+eur(x.v)+', '+nb(x.c)+' aides'});
+    put('benef',barsHTML(ib,eur),['Bénéficiaire','Montant','Aides'],ib.map(function(x){return [x.label,eur(x.v),nb(x.c)]}));
+
+    /* taille */
+    var edges=[0,5e3,1e4,2.5e4,5e4,1e5,2.5e5,1e6,5e6,Infinity],names=['< 5 k€','5–10 k€','10–25 k€','25–50 k€','50–100 k€','100–250 k€','250 k€–1 M€','1–5 M€','> 5 M€'];
+    var bc=names.map(function(){return 0}),bs=names.map(function(){return 0});
+    rows.forEach(function(r){for(var b=0;b<names.length;b++){if(r[5]>=edges[b]&&r[5]<edges[b+1]){bc[b]++;bs[b]+=r[5];break}}});
+    var maxC=Math.max.apply(null,bc.concat([1]));
+    var bars='<div class="cols">'+names.map(function(nm,i){
+      return '<div class="col" tabindex="0" data-tip="'+nm+' : '+nb(bc[i])+' aides ('+pct(bc[i]/n,1)+'), '+eur(bs[i])+' au total"><div class="cv">'+(bc[i]?nb(bc[i]):'')+'</div><div class="cbar" style="height:'+(bc[i]/maxC*82).toFixed(1)+'%"></div></div>'}).join('')+'</div>'+
+      '<div class="xl">'+names.map(function(nm){return '<div style="font-size:.68rem">'+nm+'</div>'}).join('')+'</div>';
+    $('#size-sub').textContent='Médiane : '+eur(med)+'. Une aide sur deux est inférieure à ce montant.';
+    put('size',bars,['Tranche','Aides','Montant'],names.map(function(nm,i){return [nm,nb(bc[i]),eur(bs[i])]}));
+
+    /* départements */
+    var dc={},located=0;rows.forEach(function(r){if(r[4]>=0){located++;var k=r[4];dc[k]=dc[k]||[0,0];dc[k][0]++;dc[k][1]+=r[5]}});
+    var di=Object.keys(dc).map(function(k){return {label:'Département '+D.depts[k],v:dc[k][0],s:dc[k][1]}}).sort(function(a,b){return b.v-a.v}).slice(0,12);
+    di.forEach(function(x){x.tip=x.label+' : '+nb(x.v)+' aides, '+eur(x.s)});
+    $('#dept-sub').textContent='Nombre d\'aides. Département repérable pour '+pct(located/n)+' des aides de la sélection.';
+    put('dept',barsHTML(di,nb),['Département','Aides','Montant'],di.map(function(x){return [x.label,nb(x.v),eur(x.s)]}));
+  }
+
+  /* ---------- parties statiques ---------- */
+  function renderStatic(){
+    var g=R.gros_dossiers.slice(0,15);
+    $('#gros').innerHTML='<thead><tr><th>Année</th><th>Bénéficiaire</th><th>Objet</th><th>Thème</th><th class="n">Montant</th></tr></thead><tbody>'+g.map(function(x){
+      return '<tr><td>'+x.annee+'</td><td>'+esc(x.beneficiaire)+'</td><td>'+esc(x.objet.length>110?x.objet.slice(0,108)+'…':x.objet)+'</td><td>'+esc(x.theme)+'</td><td class="n">'+eur(x.montant)+'</td></tr>'}).join('')+'</tbody>';
+    var m=R.modele,f=Math.pow(10,m.mae_log10),fn=Math.pow(10,m.mae_log10_naif);
+    var up=m.mots_montant_eleve.slice(0,6).map(function(x){return '<code>'+esc(x[0])+'</code>'}).join(' ');
+    var dn=m.mots_montant_faible.slice(0,6).map(function(x){return '<code>'+esc(x[0])+'</code>'}).join(' ');
+    $('#model-body').innerHTML=
+      '<p class="callout">Oui, à peu près : le modèle se trompe en moyenne d\'un <strong>facteur '+f.toFixed(1).replace('.',',')+'</strong> (une aide de 30 k€ est estimée entre 13 k€ et 68 k€), contre un facteur '+fn.toFixed(1).replace('.',',')+' si l\'on répondait toujours la médiane. Il explique '+pct(m.r2)+' de la variation des montants (en échelle logarithmique).</p>'+
+      '<div class="two"><div><h3>Ce qui tire le montant vers le haut</h3><p class="note">Mots de l\'intitulé les plus associés à de gros montants</p><p>'+up+'</p></div>'+
+      '<div><h3>Ce qui le tire vers le bas</h3><p class="note">Mots les plus associés à de petits montants</p><p>'+dn+'</p></div></div>'+
+      '<p class="note"><strong>Comment c\'est fait.</strong> Régression Ridge sur les mots et expressions de l\'intitulé (TF-IDF), le thème, la nature du projet, le type de bénéficiaire, le dispositif et l\'année. 80 % des décisions servent à entraîner le modèle, 20 % à le tester ; une même décision n\'est jamais des deux côtés, sinon le score serait trop optimiste.</p>'+
+      '<p class="note"><strong>Limite du regroupement automatique.</strong> Un regroupement des intitulés par proximité de texte (K-means, 20 groupes) isole bien les dispositifs standardisés : renouvellement forestier, géothermie de surface, Tremplin PME, vélo, tourisme durable, méthanisation, véhicules lourds. Mais environ la moitié des aides, rédigées librement, tombent dans un grand groupe sans signification claire. Je ne tire donc aucune conclusion de ce regroupement ; les thèmes de cette page viennent de règles écrites à la main.</p>';
+  }
+
+  /* ---------- initialisation ---------- */
+  function init(){
+    $('#years').innerHTML=YEARS.map(function(y,i){return '<button class="chip" type="button" aria-pressed="true" data-y="'+i+'">'+y+'</button>'}).join('');
+    $('#years').addEventListener('click',function(e){
+      var b=e.target.closest('[data-y]');if(!b)return;var i=+b.getAttribute('data-y');
+      if(st.years.has(i)){if(st.years.size>1)st.years.delete(i)}else st.years.add(i);
+      document.querySelectorAll('#years .chip').forEach(function(c){c.setAttribute('aria-pressed',st.years.has(+c.getAttribute('data-y')))});
+      render();
+    });
+    $('#fTheme').innerHTML='<option value="all">Tous les thèmes</option>'+D.themes.map(function(t,i){return '<option value="'+i+'">'+esc(t)+'</option>'}).join('');
+    $('#fBenef').innerHTML='<option value="all">Tous les types</option>'+D.benefs.map(function(t,i){return '<option value="'+i+'">'+esc(t)+'</option>'}).join('');
+    $('#fTheme').addEventListener('change',function(e){st.theme=e.target.value;render()});
+    $('#fBenef').addEventListener('change',function(e){st.benef=e.target.value;render()});
+    $('#fAsp').addEventListener('change',function(e){st.noAsp=e.target.checked;render()});
+    document.querySelectorAll('.tglbtn').forEach(function(b){b.addEventListener('click',function(){
+      var card=$('#c-'+b.getAttribute('data-for')),on=b.getAttribute('aria-pressed')!=='true';
+      b.setAttribute('aria-pressed',on);b.textContent=on?'Voir le graphique':'Voir en tableau';
+      $('.viz',card).hidden=on;$('.tbl',card).hidden=!on;
+    })});
+    renderStatic();render();
+    $('#loading').hidden=true;$('#app').hidden=false;
+  }
+  Promise.all([fetch('rows.json').then(function(r){return r.json()}),fetch('resume.json').then(function(r){return r.json()})])
+    .then(function(a){D=a[0];R=a[1];init()})
+    .catch(function(){$('#loading').textContent='Les données n\'ont pas pu être chargées. Recharge la page.'});
+})();
+</script>
+</body>
+</html>
