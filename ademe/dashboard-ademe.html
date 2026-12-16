@@ -79,6 +79,18 @@ code{font-size:.85em;background:var(--grid);padding:1px 5px;border-radius:4px}
 #loading{color:var(--ink2)}
 @media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.brow{grid-template-columns:minmax(80px,42%) 1fr}}
 @media (prefers-reduced-motion:reduce){#tip{transition:none}}
+
+/* Palette chaleureuse harmonisée avec le portfolio. */
+:root{--bg:#f7f3ed;--surface:#fffdf9;--ink:#26332f;--ink2:#68756f;--line:#e7dfd4;--grid:#f0e9df;--s1:#b65f43;--s1-soft:#f3e7dc;--ref:#b8aaa0;--warn:#9c593b;--focus:#b65f43}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171b19;--surface:#222925;--ink:#f3eee6;--ink2:#b5bdb5;--line:#39433d;--grid:#303832;--s1:#e49a79;--s1-soft:#382d27;--ref:#777f77;--warn:#e5a078;--focus:#e49a79}}
+:root[data-theme="dark"]{--bg:#171b19;--surface:#222925;--ink:#f3eee6;--ink2:#b5bdb5;--line:#39433d;--grid:#303832;--s1:#e49a79;--s1-soft:#382d27;--ref:#777f77;--warn:#e5a078;--focus:#e49a79}
+body{background:radial-gradient(ellipse at 10% 0%,rgba(226,190,158,.18),transparent 36rem),var(--bg)}
+.filters,.kpi,.card{border-radius:16px;box-shadow:0 8px 26px rgba(49,39,29,.035)}
+.chip{border-radius:999px}
+.chip[aria-pressed="true"]{background:var(--s1);border-color:var(--s1)}
+.kpi .v{color:var(--s1)}
+.card{padding:clamp(15px,2.4vw,22px)}
+
 </style>
 </head>
 <body>
