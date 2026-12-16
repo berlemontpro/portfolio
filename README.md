@@ -1,6 +1,6 @@
 # Portfolio 
 
-Site portfolio : ingénieur informatique, docteure en IA, financement de l'innovation.
+Site portfolio : ingénieur informatique, docteur en IA, financement de l'innovation.
 
 ## Contenu
 - `index.html` : page d'accueil (parcours, compétences, formation, contact).
