@@ -158,13 +158,22 @@ footer{border-color:var(--line)}
 .job ul{margin-top:12px}
 @media(max-width:640px){#parcours>div{padding-left:18px}.job{grid-template-columns:1fr;padding-left:16px}.job:before{left:-18px;top:29px}}
 
+
+.publication-list{display:grid;grid-template-columns:1fr;gap:12px}
+.publication{padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:var(--surface);box-shadow:0 7px 22px rgba(49,39,29,.03)}
+.publication-year{font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:8px}
+.publication h3{font-size:1.04rem;line-height:1.4;max-width:70ch}
+.publication p{color:var(--ink2);font-size:.9rem;margin:7px 0 10px}
+.publication a{font-size:.9rem;font-weight:600;text-decoration:none}
+.publication a:hover{text-decoration:underline;text-underline-offset:3px}
+
 </style>
 </head>
 <body>
 <div class="page">
 
   <nav aria-label="Navigation">
-    <a href="#projet">Projet</a><a href="#parcours">Parcours</a><a href="#competences">Compétences</a><a href="#formation">Formation</a><a href="#contact">Contact</a>
+    <a href="#projet">Projet</a><a href="#parcours">Parcours</a><a href="#publications">Publications</a><a href="#competences">Compétences</a><a href="#formation">Formation</a><a href="#contact">Contact</a>
   </nav>
 
   <header class="hero">
@@ -233,6 +242,32 @@ footer{border-color:var(--line)}
           </ul>
         </div>
       </div>
+    </div>
+  </section>
+
+
+  <section id="publications" aria-labelledby="t-publications">
+    <div class="eyebrow">Recherche scientifique</div>
+    <h2 id="t-publications">Thèse & publications</h2>
+    <div class="publication-list">
+      <article class="publication">
+        <div class="publication-year">2018 · Thèse de doctorat</div>
+        <h3>Métaheuristiques adaptatives d'optimisation continue basées sur des méthodes d'apprentissage</h3>
+        <p>Travaux de recherche en optimisation continue et méthodes d'apprentissage.</p>
+        <a href="https://theses.hal.science/tel-02085935" target="_blank" rel="noopener noreferrer">Consulter la thèse sur HAL ↗</a>
+      </article>
+      <article class="publication">
+        <div class="publication-year">2018 · Article scientifique</div>
+        <h3>Evolutionary algorithm with ensemble strategies based on maximum a posteriori for continuous optimization</h3>
+        <p><em>Information Sciences</em> · Avec Amir Nakib et Patrick Siarry.</p>
+        <a href="https://www.sciencedirect.com/search?qs=Evolutionary%20algorithm%20with%20ensemble%20strategies%20based%20on%20maximum%20a%20posteriori%20for%20continuous%20optimization" target="_blank" rel="noopener noreferrer">Retrouver la publication ↗</a>
+      </article>
+      <article class="publication">
+        <div class="publication-year">2019 · Prépublication</div>
+        <h3>Graph based adaptive evolutionary algorithm for continuous optimization</h3>
+        <p>Avec Amir Nakib · CoRR, 2019.</p>
+        <a href="https://arxiv.org/search/?query=Graph+based+adaptive+evolutionary+algorithm+for+continuous+optimization&searchtype=all" target="_blank" rel="noopener noreferrer">Retrouver la publication ↗</a>
+      </article>
     </div>
   </section>
 
