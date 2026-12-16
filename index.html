@@ -139,6 +139,25 @@ footer{border-color:var(--line)}
   .job{gap:5px 16px}
 }
 
+
+/* Mise en récit : identité, projet phare et chronologie. */
+.hero-kicker{display:flex;align-items:center;gap:9px;color:var(--ink2);font-size:.76rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;margin-bottom:20px}
+.hero-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px var(--soft)}
+.hero h1{font-size:clamp(2.8rem,9vw,5rem);max-width:10ch}
+.hero .role{max-width:34ch;line-height:1.25}
+.project-heading{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.project-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--soft);color:var(--accent);font-family:var(--font-display);font-weight:700;font-size:.86rem}
+.project-label{font-size:.76rem;letter-spacing:.07em;text-transform:uppercase;color:var(--ink2);font-weight:600}
+#parcours>div{position:relative;padding-left:22px}
+#parcours>div:before{content:"";position:absolute;left:5px;top:7px;bottom:28px;width:1px;background:var(--line)}
+.job{position:relative;grid-template-columns:145px 1fr;padding:25px 0 25px 18px;border-top:0}
+.job:before{content:"";position:absolute;left:-22px;top:31px;width:9px;height:9px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 45%,var(--line))}
+.job .when{font-size:.82rem;font-weight:600;color:var(--accent);padding-top:2px}
+.job h3{font-size:1.13rem}
+.job .org{margin-top:3px}
+.job ul{margin-top:12px}
+@media(max-width:640px){#parcours>div{padding-left:18px}.job{grid-template-columns:1fr;padding-left:16px}.job:before{left:-18px;top:29px}}
+
 </style>
 </head>
 <body>
@@ -149,6 +168,7 @@ footer{border-color:var(--line)}
   </nav>
 
   <header class="hero">
+    <div class="hero-kicker"><span class="hero-dot"></span> Ingénieure informatique · Docteure en intelligence artificielle</div>
     <h1>Berlemont</h1>
     <p class="role">Docteure en IA · Financement de l'innovation · Data</p>
     <p class="lead">Ingénieure informatique et docteure en intelligence artificielle, j'ai passé 8 ans à financer des projets de recherche et d'innovation en cabinet de conseil puis dans un grand groupe industriel. Je me tourne aujourd'hui vers la data et l'IA, où mon goût pour les chiffres, la rigueur du pilotage de projet et mon doctorat se rejoignent.</p>
@@ -161,6 +181,7 @@ footer{border-color:var(--line)}
   <section id="projet" aria-labelledby="t-projet">
     <div class="eyebrow">Projet data</div>
     <div class="project">
+      <div class="project-heading"><span class="project-mark">01</span><span class="project-label">Analyse de données · Machine learning · Datavisualisation</span></div>
       <h3 id="t-projet">Où va l'argent de la transition écologique&nbsp;?</h3>
       <p>Analyse des 41 345 aides financières de l'ADEME entre 2021 et 2026, à partir des données ouvertes de data.gouv.fr : thèmes financés, types de bénéficiaires, concentration des montants, et un modèle qui estime le montant d'une aide d'après son intitulé. Un tableau de bord interactif permet de filtrer par année, thème et type de bénéficiaire.</p>
       <div class="stats">
