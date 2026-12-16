@@ -1,10 +1,10 @@
-# Portfolio Berlemont
+# Portfolio 
 
-Site portfolio (GitHub Pages) : docteure en IA, financement de l'innovation et data.
+Site portfolio : ingénieur informatique, docteure en IA, financement de l'innovation.
 
 ## Contenu
 - `index.html` : page d'accueil (parcours, compétences, formation, contact).
-- `ademe/` : projet data « Où va l'argent de la transition écologique ? »
+- `ademe/` : projet data « Où va l'argent des aides à la transition écologique ? »
   - `dashboard-ademe.html` : tableau de bord interactif (lit `rows.json` et `resume.json`).
   - `analyse_ademe.py` : script d'analyse (nettoyage, thèmes, concentration, modèle d'estimation).
   - `README.md` : méthode, résultats et limites du projet.
