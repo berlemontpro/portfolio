@@ -167,13 +167,13 @@ footer{border-color:var(--line)}
 .publication a{font-size:.9rem;font-weight:600;text-decoration:none}
 .publication a:hover{text-decoration:underline;text-underline-offset:3px}
 
-</style>
+ .case-table{width:100%;border-collapse:collapse;font-size:.88rem}.case-table th,.case-table td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}.case-table th{color:var(--ink2)}.table-wrap{overflow-x:auto}.case-note{font-size:.85rem;color:var(--ink2)}.case-controls{display:flex;flex-wrap:wrap;gap:12px}.case-controls label{flex:1;min-width:140px;font-size:.85rem}.case-controls input{width:100%;accent-color:var(--accent)}.project h4{margin:0;font-size:1rem}.project ol{margin:0;padding-left:22px}.project li{margin:5px 0} </style>
 </head>
 <body>
 <div class="page">
 
   <nav aria-label="Navigation">
-    <a href="#expertises">Expertises</a><a href="#projet">Projet ADEME</a><a href="#parcours">Parcours</a><a href="#publications">Publications</a><a href="#competences">Compétences</a><a href="#formation">Formation</a><a href="#contact">Contact</a>
+    <a href="#expertises">Expertises</a><a href="#genai">Cas GenAI</a><a href="#projet">Projet ADEME</a><a href="#parcours">Parcours</a><a href="#publications">Publications</a><a href="#competences">Compétences</a><a href="#formation">Formation</a><a href="#contact">Contact</a>
   </nav>
 
   <header class="hero">
@@ -182,7 +182,7 @@ footer{border-color:var(--line)}
     <p class="role">Conseil en innovation &amp; transformation · Stratégie, IA et innovation durable</p>
     <p class="lead">Ingénieure informatique et docteure en intelligence artificielle, j’ai acquis huit ans d’expérience dans le financement de l’innovation, en cabinet de conseil puis dans l’industrie. Je souhaite aujourd’hui mettre cette double culture scientifique et business au service de la stratégie d’innovation et de la transformation : explorer les technologies émergentes, structurer les priorités et accompagner la mise en œuvre de projets à impact.</p>
     <div class="cta">
-      <a class="btn primary" href="../ademe/dashboard-ademe.html">Découvrir l’analyse ADEME</a>
+      <a class="btn primary" href="#genai">Explorer le cas GenAI</a><a class="btn ghost" href="../ademe/dashboard-ademe.html">Analyse ADEME</a>
       <a class="btn ghost" href="https://www.linkedin.com/in/berlemont">LinkedIn</a>
     </div>
   </header>
@@ -195,6 +195,32 @@ footer{border-color:var(--line)}
 <div><h3>IA &amp; technologies émergentes</h3><p>Doctorat en IA, expertise technique en data science et analyse de projets innovants. Intérêt pour les usages de l’IA générative dans la transformation.</p></div>
 <div><h3>Innovation durable &amp; collectif</h3><p>Projets industriels de transition, dispositifs européens, coordination transverse et accompagnement d’équipes de consultants.</p></div>
 </div></section>
+<section id="genai" aria-labelledby="t-genai">
+<div class="eyebrow">Étude de cas prospective · Démonstrateur de méthodologie</div>
+<article class="project">
+<div class="project-heading"><span class="project-mark">02</span><span class="project-label">Stratégie · GenAI · Design de service</span></div>
+<h3 id="t-genai">IA générative en entreprise : des cas d’usage à la feuille de route</h3>
+<p>Cas fictif : un groupe industriel européen souhaite accélérer ses activités d’innovation sans compromettre la confidentialité de ses données. Comment passer de l’exploration technologique à un portefeuille d’initiatives mesurables ? Cette proposition est un exercice de conception, non une mission client réalisée.</p>
+<h4>1. Explorer et reformuler le besoin</h4>
+<p>Hypothèses à valider en entretiens avec les équipes R&amp;D, innovation, juridique et IT : veille dispersée, recherche documentaire chronophage et difficulté à capitaliser sur les retours d’expérience. Signaux à surveiller : assistants avec recherche documentaire (RAG), agents, modèles plus sobres et outils low-code. Évaluer leur maturité, leurs limites et leurs impacts sur les utilisateurs.</p>
+<h4>2. Prioriser les cas d’usage</h4>
+<p>Modifiez les pondérations pour simuler un arbitrage stratégique. Les notes de 1 à 5 sont des hypothèses illustratives, pas des résultats mesurés. La faisabilité inclut la disponibilité des données ; la maîtrise du risque tient compte de la confidentialité et de la fiabilité.</p>
+<div class="case-controls">
+<label>Valeur métier : <output id="wv">50</output><input id="v" type="range" min="0" max="100" value="50"></label>
+<label>Faisabilité : <output id="wf">30</output><input id="f" type="range" min="0" max="100" value="30"></label>
+<label>Maîtrise du risque : <output id="wr">20</output><input id="r" type="range" min="0" max="100" value="20"></label>
+</div>
+<div class="table-wrap"><table class="case-table"><thead><tr><th>Cas d’usage</th><th>Valeur /5</th><th>Faisabilité /5</th><th>Risque maîtrisé /5</th><th>Score /5</th></tr></thead><tbody id="ranking"></tbody></table></div>
+<p class="case-note" id="rank-note" aria-live="polite"></p>
+<h4>3. Concevoir un nouveau service : assistant de veille innovation</h4>
+<div class="two edu"><div><h3>Parcours utilisateur cible</h3><p>Le responsable innovation formule une question, consulte une synthèse sourcée, vérifie les documents d’origine puis partage une fiche d’opportunité validée avec son équipe.</p></div><div><h3>Prototype à tester</h3><p>Atelier de co-conception, maquette de recherche et de restitution, test avec cinq utilisateurs volontaires. Prévoir des citations, un signalement des réponses erronées et un contrôle des accès.</p></div></div>
+<h4>4. Feuille de route sur 90 jours</h4>
+<div class="two edu"><div><h3>J1–15 · Cadrage</h3><p>Entretiens, cartographie des besoins et données, mesure initiale, sélection du pilote. Livrable : note d’opportunité.</p></div><div><h3>J16–45 · Expérimentation</h3><p>Prototype sur corpus autorisé, tests de pertinence, sécurité et ergonomie. Livrable : démonstrateur et bilan des risques.</p></div><div><h3>J46–75 · Pilote</h3><p>Test en situation réelle avec groupe restreint, formation et recueil des retours. Livrable : bilan d’usage et de valeur.</p></div><div><h3>J76–90 · Décision</h3><p>Comité de décision : industrialiser, ajuster ou arrêter selon les résultats, les coûts et les risques. Livrable : roadmap et plan de déploiement.</p></div></div>
+<h4>5. Indicateurs et critères de décision</h4>
+<div class="table-wrap"><table class="case-table"><thead><tr><th>KPI</th><th>Cible proposée</th><th>Mesure</th></tr></thead><tbody><tr><td>Temps de recherche</td><td>−30 %</td><td>Comparaison avant/après sur tâches identiques</td></tr><tr><td>Réponses correctement sourcées</td><td>≥ 95 %</td><td>Échantillon revu par experts</td></tr><tr><td>Adoption hebdomadaire</td><td>≥ 70 %</td><td>Utilisateurs actifs / participants</td></tr><tr><td>Satisfaction</td><td>≥ 4/5</td><td>Questionnaire après usage</td></tr><tr><td>Incidents critiques de confidentialité</td><td>0</td><td>Journal d’incidents et tests de sécurité</td></tr></tbody></table></div>
+<p>Mesurer également le coût par tâche réussie et la consommation de ressources lorsque les données sont disponibles. Les cibles sont à valider avec le sponsor ; aucun gain n’est revendiqué à ce stade. Une validation humaine reste nécessaire avant toute décision métier.</p>
+<ul class="tags"><li>Veille technologique</li><li>Priorisation multicritère</li><li>Design de service</li><li>Roadmap</li><li>KPI</li><li>IA responsable</li></ul>
+</article></section>
 <section id="projet" aria-labelledby="t-projet">
     <div class="eyebrow">Analyse des aides de l’ADEME</div>
     <div class="project">
@@ -318,6 +344,7 @@ footer{border-color:var(--line)}
     </div>
   </section>
 
+<section id="motivation" aria-labelledby="t-motivation"><h2 id="t-motivation">Mon projet professionnel</h2><div class="project"><p>Après plusieurs années consacrées au financement de l’innovation, mon objectif est de me rapprocher de l’amont des projets : comprendre les besoins, explorer les usages, construire une vision et accompagner les expérimentations. Je souhaite mobiliser mon expérience du conseil et du pilotage tout en développant mes pratiques de co-conception, de facilitation et de transformation numérique.</p><p>Cette transition vise un changement de métier et de périmètre, plutôt qu’une simple progression hiérarchique. Je souhaite contribuer à une équipe pluridisciplinaire et apprendre de ses expertises.</p></div></section>
   <section id="contact" class="contact" aria-labelledby="t-contact">
     <h2 id="t-contact">Contact</h2>
     <p>Je souhaite rejoindre une équipe pluridisciplinaire de conseil en innovation et transformation, pour contribuer à des missions de stratégie, d’exploration technologique et de pilotage de projets en France et à l’international.</p>
@@ -326,5 +353,5 @@ footer{border-color:var(--line)}
 
   <footer><a href="../">Portfolio général</a> · Les données du projet proviennent de data.gouv.fr (Licence Ouverte 2.0).</footer>
 </div>
-</body>
+<script>(()=>{const cases=[["Assistant de veille innovation",5,4,4],["Recherche documentaire R&D",5,3,3],["Synthèse de retours utilisateurs",4,4,4],["Préparation de dossiers d’innovation",4,5,3],["Génération de concepts produits",3,3,2]];const ids=["v","f","r"];function render(){const w=ids.map(id=>Number(document.getElementById(id).value));ids.forEach((id,i)=>document.getElementById("w"+id).textContent=w[i]);const sum=w.reduce((a,b)=>a+b,0);const tbody=document.getElementById("ranking");tbody.replaceChildren();if(!sum){document.getElementById("rank-note").textContent="Choisissez au moins un poids positif.";return;}const ranked=cases.map(c=>({c,s:w.reduce((a,b,i)=>a+b*c[i+1],0)/sum})).sort((a,b)=>b.s-a.s);ranked.forEach(({c,s})=>{const tr=document.createElement("tr");[...c,s.toFixed(2).replace(".",",")].forEach(x=>{const td=document.createElement("td");td.textContent=x;tr.append(td)});tbody.append(tr)});document.getElementById("rank-note").textContent="Priorité indicative : "+ranked[0].c[0]+". Score = moyenne pondérée des trois critères ; les poids sont normalisés automatiquement.";}ids.forEach(id=>document.getElementById(id).addEventListener("input",render));render()})();</script></body>
 </html>
