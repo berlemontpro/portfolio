@@ -167,7 +167,7 @@ footer{border-color:var(--line)}
 .publication a{font-size:.9rem;font-weight:600;text-decoration:none}
 .publication a:hover{text-decoration:underline;text-underline-offset:3px}
 
- .case-table{width:100%;border-collapse:collapse;font-size:.88rem}.case-table th,.case-table td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}.case-table th{color:var(--ink2)}.table-wrap{overflow-x:auto}.case-note{font-size:.85rem;color:var(--ink2)}.case-controls{display:flex;flex-wrap:wrap;gap:12px}.case-controls label{flex:1;min-width:140px;font-size:.85rem}.case-controls input{width:100%;accent-color:var(--accent)}.project h4{margin:0;font-size:1rem}.project ol{margin:0;padding-left:22px}.project li{margin:5px 0} </style>
+ .case-table{width:100%;border-collapse:collapse;font-size:.88rem}.case-table th,.case-table td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}.case-table th{color:var(--ink2)}.table-wrap{overflow-x:auto}.case-note{font-size:.85rem;color:var(--ink2)}.case-controls{display:flex;flex-wrap:wrap;gap:12px}.case-controls label{flex:1;min-width:140px;font-size:.85rem}.case-controls input{width:100%;accent-color:var(--accent)}.project h4{margin:0;font-size:1rem}.project ol{margin:0;padding-left:22px}.project li{margin:5px 0} .hero.has-portrait{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,27%);gap:clamp(20px,4vw,40px);align-items:center}.hero-copy{min-width:0}.hero-portrait{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center;border-radius:20px;border:1px solid var(--line);box-shadow:0 12px 30px rgba(49,39,29,.12)}@media(max-width:640px){.hero.has-portrait{grid-template-columns:1fr}.hero-portrait{grid-row:1;width:145px;justify-self:start;aspect-ratio:1/1;object-position:center 35%;border-radius:16px}} </style>
 </head>
 <body>
 <div class="page">
@@ -176,7 +176,7 @@ footer{border-color:var(--line)}
     <a href="#expertises">Expertises</a><a href="projets.html">Portfolio</a><a href="#parcours">Parcours</a><a href="#publications">Publications</a><a href="#competences">Compétences</a><a href="#formation">Formation</a><a href="#contact">Contact</a>
   </nav>
 
-  <header class="hero">
+  <header class="hero has-portrait"><div class="hero-copy">
     <div class="hero-kicker"><span class="hero-dot"></span> Ingénieure informatique · Docteure en intelligence artificielle</div>
     <h1>Asmaa Ghoumari Berlemont</h1>
     <p class="role">Conseil en innovation &amp; transformation · Stratégie, IA et innovation durable</p>
@@ -185,7 +185,7 @@ footer{border-color:var(--line)}
       <a class="btn primary" href="projets.html">Découvrir mon portfolio</a>
       <a class="btn ghost" href="https://www.linkedin.com/in/berlemont">LinkedIn</a>
     </div>
-  </header>
+  </div><img class="hero-portrait" src="../photo-profil.png" alt="Portrait d’Asmaa Ghoumari Berlemont" width="300" height="400" decoding="async"></header>
 
   <section id="expertises" aria-labelledby="t-expertises">
 <h2 id="t-expertises">De la stratégie à l’action</h2>
